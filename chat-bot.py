@@ -2,11 +2,14 @@ import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAI
 import sqlite3
-
+import os
 
 load_dotenv()
 
 client = OpenAI()
+
+# Streamlit secrets -> environment variable
+os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
 
 DB_PATH = "chat_history.db"
 
